@@ -1,0 +1,21 @@
+services:
+  vqa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+      VQA_PRELOAD_MODELS: "1"
+      VQA_MAX_IMAGE_MB: "15"
+      VQA_MAX_SESSIONS: "40"
+      VQA_CORS_ORIGINS: "http://localhost:8000,http://localhost:5173"
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+      - torch_cache:/root/.cache/torch
+    restart: unless-stopped
+
+volumes:
+  hf_cache:
+  torch_cache:

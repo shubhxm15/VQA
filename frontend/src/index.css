@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Pricedown Bl';
+  src: url('/fonts/pricedown-bl.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@theme {
+  --color-background: #050711;
+  --color-foreground: #f8fafc;
+}
+
+.font-gta {
+  font-family: 'Pricedown Bl', 'Pricedown', Impact, 'Arial Black', sans-serif;
+  paint-order: stroke fill;
+  letter-spacing: 0.015em;
+}
+
+.font-gta-hero {
+  font-family: 'Pricedown Bl', 'Pricedown', Impact, 'Arial Black', sans-serif;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 9px #000000;
+  letter-spacing: 0.015em;
+  filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.95));
+}
+
+.font-gta-header {
+  font-family: 'Pricedown Bl', 'Pricedown', Impact, 'Arial Black', sans-serif;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4.5px #000000;
+  letter-spacing: 0.015em;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #050711;
+  color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+/* Full-Perimeter Shader-Colored Border + Blurred Translucent Glass for Neon Flow Visibility */
+.shader-accent-box {
+  position: relative;
+  background: rgba(8, 11, 24, 0.30);
+  backdrop-filter: blur(10px) saturate(125%);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  box-shadow: 0 18px 46px -14px rgba(0, 0, 0, 0.65);
+}
+
+.shader-accent-box::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1.25px;
+  border-radius: 20px;
+  background: linear-gradient(
+    125deg,
+    rgba(56, 189, 248, 0.78) 0%,
+    rgba(129, 140, 248, 0.72) 28%,
+    rgba(249, 103, 251, 0.78) 58%,
+    rgba(83, 188, 40, 0.65) 82%,
+    rgba(96, 174, 213, 0.78) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
