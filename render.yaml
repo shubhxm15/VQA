@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: antigravity-vqa
+    runtime: docker
+    plan: standard
+    healthCheckPath: /api/health
+    envVars:
+      - key: VQA_PRELOAD_MODELS
+        value: "1"
+      - key: VQA_MAX_IMAGE_MB
+        value: "15"
+      - key: VQA_CORS_ORIGINS
+        value: "*"
