@@ -1,13 +1,4 @@
----
-title: Visual Question Answering
-emoji: 🔍
-colorFrom: blue
-colorTo: purple
-sdk: gradio
-app_file: app.py
----
-
-# VQA
+# VQA (https://shubham150705-vqa.hf.space/)
 The project aims at multi-layered understanding of pictures to allow a multi-perspective study and hence engender a visual question answering system.
 
 ## About
